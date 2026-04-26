@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drvene Kuće - Brza Gradnja, Kvaliteta i Ekologija</title>
+    <meta name="description" content="Prefabrikovane drvene kuće - brza montaža, fiksna cijena, energetski učinkovito. Vaš dom za 3 mjeseca!">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #2c5f2d 0%, #1a3a1b 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f5f5f5" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 1000px;
+            height: 400px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400"><rect fill="%23e8f5e9" width="1000" height="400"/><text x="500" y="200" text-anchor="middle" font-size="24" fill="%23666">Moderna Drvena Kuća</text></svg>');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5f2d;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #2c5f2d;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Models Section */
+        .models {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .models h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5f2d;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .model-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .model-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .model-info {
+            padding: 2rem;
+        }
+
+        .model-info h3 {
+            color: #2c5f2d;
+            margin-bottom: 0.5rem;
+        }
+
+        .model-price {
+            font-size: 1.8rem;
+            color: #ff6b35;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .model-features {
+            list-style: none;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .model-features li {
+            padding: 0.3rem 0;
+        }
+
+        .model-features li:before {
+            content: "✓ ";
+            color: #2c5f2d;
+            font-weight: bold;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .process h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5f2d;
+        }
+
+        .process-image {
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5f2d;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #2c5f2d;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #2c5f2d 0%, #1a3a1b 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3a1b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #ff6b35;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .features h2,
+            .models h2,
+            .process h2,
+            .testimonials h2,
+            .contact h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-image {
+                height: 250px;
+            }
+        }
+
+        /* Image placeholders */
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Početna</a></li>
+            <li><a href="#features">Prednosti</a></li>
+            <li><a href="#models">Modeli</a></li>
+            <li><a href="#process">Proces</a></li>
+            <li><a href="#testimonials">Recenzije</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Vaš Dom za 3 Mjeseca! 🏡</h1>
+        <p>Brza montaža • Fiksna cijena • Ekološko rješenje</p>
+        <div class="hero-image"></div>
+        <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Zatraži Ponudu</button>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Zašto Odabrati Drvene Kuće?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Brza Gradnja</h3>
+                <p>Montaža u samo 3 mjeseca. Prefabrikovani dijelovi se brzo spajaju na mjestu.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Fiksna Cijena</h3>
+                <p>Bez iznenađenja. Znate točnu cijenu prije nego što počnete. Transparentno i pošteno.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>Ekološko Rješenje</h3>
+                <p>Prirodni materijali. Održivo. Zdravo za obitelj i okoliš.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Energetski Učinkovito</h3>
+                <p>Nižim troškovi grijanja i hlađenja. Bolja izolacija. Veće uštede.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section id="models" class="models">
+        <h2>Naši Modeli Kuća</h2>
+        <div class="models-grid">
+            <div class="model-card">
+                <div class="model-image">Kompakt Model</div>
+                <div class="model-info">
+                    <h3>Kompakt</h3>
+                    <p>Idealno za mlade pare i male obitelji</p>
+                    <div class="model-price">€45,000</div>
+                    <ul class="model-features">
+                        <li>80 m² površine</li>
+                        <li>2 spavaće sobe</li>
+                        <li>1 kupaonica</li>
+                        <li>Moderna kuhinja</li>
+                    </ul>
+                    <button class="cta-button">Više Informacija</button>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <div class="model-image">Standard Model</div>
+                <div class="model-info">
+                    <h3>Standard</h3>
+                    <p>Najpopularniji model za obitelji</p>
+                    <div class="model-price">€65,000</div>
+                    <ul class="model-features">
+                        <li>120 m² površine</li>
+                        <li>3 spavaće sobe</li>
+                        <li>2 kupaonice</li>
+                        <li>Dnevni boravak</li>
+                    </ul>
+                    <button class="cta-button">Više Informacija</button>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <div class="model-image">Premium Model</div>
+                <div class="model-info">
+                    <h3>Premium</h3>
+                    <p>Luksuzni dom za zahtjevne kupce</p>
+                    <div class="model-price">€95,000</div>
+                    <ul class="model-features">
+                        <li>160 m² površine</li>
+                        <li>4 spavaće sobe</li>
+                        <li>3 kupaonice</li>
+                        <li>Terasa i vrt</li>
+                    </ul>
+                    <button class="cta-button">Više Informacija</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process">
+        <h2>Kako Funkcionira Proces?</h2>
+        <div class="img-placeholder" style="height: 400px; margin: 0 auto; max-width: 1000px; border-radius: 10px;">
+            5-Koračni Proces: Konsultacija → Dizajn → Proizvodnja → Transport → Montaža
+        </div>
+        <div style="max-width: 1000px; margin: 2rem auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h4 style="color: #2c5f2d; margin-bottom: 0.5rem;">1. Konsultacija</h4>
+                <p style="font-size: 0.9rem; color: #666;">Razgovaramo o vašim potrebama i budžetu</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h4 style="color: #2c5f2d; margin-bottom: 0.5rem;">2. Projektiranje</h4>
+                <p style="font-size: 0.9rem; color: #666;">Kreiramo 3D model i detaljne planove</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h4 style="color: #2c5f2d; margin-bottom: 0.5rem;">3. Proizvodnja</h4>
+                <p style="font-size: 0.9rem; color: #666;">Precizna proizvodnja u našoj tvornici</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h4 style="color: #2c5f2d; margin-bottom: 0.5rem;">4. Transport</h4>
+                <p style="font-size: 0.9rem; color: #666;">Sigurna dostava na vašu lokaciju</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h4 style="color: #2c5f2d; margin-bottom: 0.5rem;">5. Montaža</h4>
+                <p style="font-size: 0.9rem; color: #666;">Brza i profesionalna montaža na mjestu</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <h2>Što Kažu Naši Klijenti?</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Nevjerojatno! Moja kuća je bila gotova za samo 3 mjeseca. Kvaliteta je odličnog, a cijena je bila točno onakva kako su obećali. Preporučujem svima!"</p>
+                <p class="testimonial-author">- Marko Horvat, Zagreb</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Najbolja odluka koju sam mogao donijeti. Drvena kuća je topla, ugodna, a troškovi grijanja su puno niži nego u starim kućama. Vrlo sam zadovoljan!"</p>
+                <p class="testimonial-author">- Petra Novak, Split</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Profesionalni tim, odličan rad, i sve je bilo transparentno. Nema skrivenih troškova. Moja obitelj se voli u našoj novoj kući. Hvala!"</p>
+                <p class="testimonial-author">- Ivan Čech, Rijeka</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Zainteresirani Ste? Kontaktirajte Nas!</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Ime i Prezime</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Telefonski Broj</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Poruka</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-button">Pošalji Zahtjev</button>
+        </form>
+        <div style="margin-top: 2rem; font-size: 1.1rem;">
+            <p>📞 +385 95 774 3830</p>
+            <p>📧 info@drvenekuce.hr</p>
+            <p>📍 Zagreb, Hrvatska</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Drvene Kuće - Brza Montaža, Kvaliteta i Ekologija</p>
+        <p>Sve prava zadržana.</p>
+        <div class="footer-links">
+            <a href="#">Privatnost</a>
+            <a href="#">Uvjeti Korištenja</a>
+            <a href="#">Kontakt</a>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            alert(`Hvala ${name}! Vaš zahtjev je primljen.\n\nKontaktirat ćemo vas na ${email} ili ${phone} uskoro.`);
+            
+            document.querySelector('.contact-form').reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
